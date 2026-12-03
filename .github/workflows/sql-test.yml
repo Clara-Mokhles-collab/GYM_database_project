@@ -1,0 +1,49 @@
+
+name: SQL Testing
+
+on:
+  push:
+    paths:
+      - 'SQL/**'
+  pull_request:
+    paths:
+      - 'SQL/**'
+
+jobs:
+  test-database:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: gym_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install PostgreSQL Client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+
+      - name: Run SQL Scripts
+        env:
+          PGPASSWORD: postgres
+        run: |
+          for file in SQL/*.sql; do
+            psql -h localhost -U postgres \
+              -d gym_db \
+              -v ON_ERROR_STOP=1 \
+              -f "$file"
+          done
