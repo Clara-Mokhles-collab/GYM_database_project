@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-main: #081525;
+    --bg-sidebar: #0b1d32;
+    --bg-secondary: #102943;
+    --bg-card: #142f4b;
+    --accent-primary: #2589f4;
+    --accent-secondary: #43b8ff;
+    --accent-highlight: #7dd3fc;
+    --text-primary: #f4f8ff;
+    --text-secondary: #a5b8cc;
+    --border-subtle: #24435f;
+    --status-success: #38c995;
+    --status-warning: #f4b860;
+    --status-error: #f16c78;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #081525;
+    color: #f4f8ff;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .font-mono-num {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom subtle scrollbars matching deep navy surface */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #081525;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #24435f;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2589f4;
+}

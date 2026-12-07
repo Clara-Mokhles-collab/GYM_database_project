@@ -1,0 +1,47 @@
+name: IRONVAULT CI
+
+on:
+  push:
+    branches:
+      - Clara
+    paths:
+      - 'Application/**'
+      - '.github/workflows/ironvault-ci.yml'
+
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'Application/**'
+      - '.github/workflows/ironvault-ci.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: Application
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Application/package-lock.json
+
+      - name: Install Dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: TypeScript Check
+        run: npm run lint
+
+      - name: Production Build
+        run: npm run build
