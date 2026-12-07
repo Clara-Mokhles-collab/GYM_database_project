@@ -1,4 +1,3 @@
-
 name: IRONVAULT CI
 
 on:
@@ -39,7 +38,7 @@ jobs:
           cache-dependency-path: Application/package-lock.json
 
       - name: Install Dependencies
-        run: npm ci
+        run: npm ci --legacy-peer-deps
 
       - name: TypeScript Check
         run: npm run lint
